@@ -24,5 +24,35 @@ resource "aws_vpn_connection" "default" {
     tunnel1_preshared_key = var.vpn_connection_tunnel1_preshared_key
     tunnel1_startup_action = var.vpn_connection_tunnel1_startup_action
 
-    
+    tunnel1_phase1_dh_group_numbers = var.vpn_connection_tunnel1_phase1_dh_group_numbers
+    tunnel1_phase2_dh_group_numbers = var.vpn_connection_tunnel1_phase2_dh_group_numbers
+    tunnel1_phase1_encryption_algorithms = var.vpn_connection_tunnel1_phase1_encryption_algorithms
+    tunnel1_phase2_encryption_algorithms = var.vpn_connection_tunnel1_phase2_encryption_algorithms   
+    tunnel1_phase1_integrity_algorithms = var.vpn_connection_tunnel1_phase1_integrity_algorithms
+    tunnel1_phase2_integrity_algorithms = var.vpn_connection_tunnel1_phase2_integrity_algorithms
+
+    tunnel2_dpd_timeout_action = var.vpn_connection_tunnel2_dpd_timeout_action
+    tunnel2_ike_versions = var.vpn_connection_tunnel2_ike_versions
+    tunnel2_inside_cidr = var.vpn_connection_tunnel2_inside_cidr
+    tunnel2_preshared_key = var.vpn_connection_tunnel2_preshared_key
+    tunnel2_startup_action = var.vpn_connection_tunnel2_startup_action
+
+    tunnel2_phase1_dh_group_numbers = var.vpn_connection_tunnel2_phase1_dh_group_numbers
+    tunnel2_phase2_dh_group_numbers = var.vpn_connection_tunnel2_phase2_dh_group_numbers
+    tunnel2_phase1_encryption_algorithms = var.vpn_connection_tunnel2_phase1_encryption_algorithms
+    tunnel2_phase2_encryption_algorithms = var.vpn_connection_tunnel2_phase2_encryption_algorithms   
+    tunnel2_phase1_integrity_algorithms = var.vpn_connection_tunnel2_phase1_integrity_algorithms
+    tunnel2_phase2_integrity_algorithms = var.vpn_connection_tunnel2_phase2_integrity_algorithms  
+
+    tags = module.this.tags
+}
+
+resource "aws_ec2_transit_gateway_route_table_propagation" example {
+    transit_gateway_attachment_id = aws_vpn_connection.default.transit_gateway_attachment_id
+    transit_gateway_route_table_id = var.transit_gateway_route_table
+}
+
+resource "aws_ec2_transit_gateway_route_table_association" example {
+    transit_gateway_attachment_id = aws_vpn_connection.default.transit_gateway_attachment_id
+    transit_gateway_route_table_id = var.transit_gateway_route_table
 }
